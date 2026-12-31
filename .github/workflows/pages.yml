@@ -29,6 +29,7 @@ jobs:
             if [ -n "$INNER" ]; then SRC=$(dirname "$INNER"); fi
           fi
           cp -a "$SRC"/. _site/
+          cp google02dc6e147f09708a.html _site/
           test -f _site/index.html
           python3 - <<'PY'
           import os, glob, xml.sax.saxutils as x
@@ -41,12 +42,11 @@ jobs:
                   if 'id="live-systems"' not in html:
                       html=html.replace('</main>', frag+'</main>', 1) if '</main>' in html else html+frag
                       open(path,'w').write(html)
-                      print('Live systems added:', path)
           urls=[]
           for root,dirs,files in os.walk('_site'):
               dirs[:] = [d for d in dirs if not d.startswith('.')]
               for f in sorted(files):
-                  if f.lower().endswith(('.html','.htm')):
+                  if f.lower().endswith(('.html','.htm')) and not f.startswith('google'):
                       p=os.path.relpath(os.path.join(root,f),'_site').replace(os.sep,'/')
                       urls.append(base if p=='index.html' else base+p)
           urls=sorted(set(urls))
