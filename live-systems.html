@@ -1,0 +1,17 @@
+<section id="live-systems" aria-label="Live running systems" style="margin:32px 0;padding:24px;border:2px solid #0b3b5e;border-radius:16px;background:#f4f9fc">
+<style>.az-flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 18px}.az-step{background:#0b3b5e;color:#fff;padding:10px 12px;border-radius:10px;font-weight:600;animation:azPulse 2.4s infinite}.az-step:nth-child(3){animation-delay:.4s}.az-step:nth-child(5){animation-delay:.8s}.az-step:nth-child(7){animation-delay:1.2s}.az-step:nth-child(9){animation-delay:1.6s}.az-arrow{font-size:20px;color:#c98a00;font-weight:800}@keyframes azPulse{0%,100%{opacity:.65;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}.az-live{color:#087f3f;font-weight:800}.az-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#12b76a;animation:azPulse 1s infinite}</style>
+<h2><span class="az-dot"></span> Live Systems Running Online</h2>
+<p class="az-live">● LIVE DEMO — watch each system move step by step. These animated workflows show how Azairo systems work for clients.</p>
+<h3>1. Lead Generator — Running Live</h3>
+<div class="az-flow"><span class="az-step">Google Search</span><span class="az-arrow">→</span><span class="az-step">Landing Page</span><span class="az-arrow">→</span><span class="az-step">Lead Form / WhatsApp</span><span class="az-arrow">→</span><span class="az-step">CRM Pipeline</span><span class="az-arrow">→</span><span class="az-step">Follow-up &amp; Sale</span></div>
+<p>Visitors found: <strong data-az-count="128">0</strong> · Leads captured: <strong data-az-count="37">0</strong> · Follow-ups sent: <strong data-az-count="92">0</strong></p>
+<h3>2. Digital Marketing Tool — Full Workflow Live</h3>
+<div class="az-flow"><span class="az-step">SEO Keywords</span><span class="az-arrow">→</span><span class="az-step">Content &amp; Social Posts</span><span class="az-arrow">→</span><span class="az-step">Ads / Campaigns</span><span class="az-arrow">→</span><span class="az-step">Analytics Dashboard</span><span class="az-arrow">→</span><span class="az-step">Optimise &amp; Grow</span></div>
+<p>Reach: <strong data-az-count="15400">0</strong> · Clicks: <strong data-az-count="1860">0</strong> · Conversions: <strong data-az-count="214">0</strong></p>
+<h3>3. SaaS / CRM &amp; Automation — Live</h3>
+<div class="az-flow"><span class="az-step">New Customer</span><span class="az-arrow">→</span><span class="az-step">CRM Record</span><span class="az-arrow">→</span><span class="az-step">Automated Messages</span><span class="az-arrow">→</span><span class="az-step">Tasks &amp; Reminders</span><span class="az-arrow">→</span><span class="az-step">Reports</span></div>
+<h3>Service Delivery Workflow</h3>
+<div class="az-flow"><span class="az-step">Discover</span><span class="az-arrow">→</span><span class="az-step">Design</span><span class="az-arrow">→</span><span class="az-step">Build</span><span class="az-arrow">→</span><span class="az-step">Launch</span><span class="az-arrow">→</span><span class="az-step">Measure &amp; Improve</span></div>
+<p><a href="/systems.html"><strong>Open the full Systems showcase →</strong></a> · <a href="/services.html"><strong>See all 26 services →</strong></a></p>
+<script>document.querySelectorAll('[data-az-count]').forEach(function(el){var t=+el.dataset.azCount,s=Date.now();function tick(){var p=Math.min(1,(Date.now()-s)/2200);el.textContent=Math.round(t*p).toLocaleString();if(p<1)requestAnimationFrame(tick)}tick()});</script>
+</section>
