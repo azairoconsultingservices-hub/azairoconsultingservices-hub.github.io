@@ -1,0 +1,64 @@
+name: Deploy Azairo website to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Extract website and generate sitemap
+        run: |
+          mkdir -p _site _extract
+          unzip -o Azairo_Website_Public.zip -d _extract
+          echo 'Extracted files:'
+          find _extract -type f | sort
+          SRC=_extract
+          if [ ! -f _extract/index.html ]; then
+            INNER=$(find _extract -maxdepth 3 -name index.html | head -n 1)
+            if [ -n "$INNER" ]; then SRC=$(dirname "$INNER"); fi
+          fi
+          echo "Site source: $SRC"
+          cp -a "$SRC"/. _site/
+          test -f _site/index.html
+          python3 - <<'PY'
+          import os, xml.sax.saxutils as x
+          base='https://azairoconsultingservices-hub.github.io/'
+          urls=[]
+          for root,dirs,files in os.walk('_site'):
+              dirs[:] = [d for d in dirs if not d.startswith('.')]
+              for f in sorted(files):
+                  if f.lower().endswith(('.html','.htm')):
+                      p=os.path.relpath(os.path.join(root,f),'_site').replace(os.sep,'/')
+                      if p=='index.html': u=base
+                      elif p.endswith('/index.html'): u=base+p[:-10]
+                      else: u=base+p
+                      urls.append(u)
+          urls=sorted(set(urls))
+          with open('_site/sitemap.xml','w') as out:
+              out.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+              for u in urls: out.write(f'  <url><loc>{x.escape(u)}</loc></url>\n')
+              out.write('</urlset>\n')
+          with open('_site/robots.txt','w') as out:
+              out.write('User-agent: *\nAllow: /\nSitemap: '+base+'sitemap.xml\n')
+          print('Sitemap URLs:', len(urls))
+          for u in urls: print(u)
+          PY
+          find _site -type f | sort
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
