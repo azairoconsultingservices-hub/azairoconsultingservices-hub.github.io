@@ -46,7 +46,7 @@ jobs:
           for root,dirs,files in os.walk('_site'):
               dirs[:] = [d for d in dirs if not d.startswith('.')]
               for f in sorted(files):
-                  if f.lower().endswith(('.html','.htm')) and not f.startswith('google'):
+                  if f.lower().endswith(('.html','.htm')) and f!='google02dc6e147f09708a.html':
                       p=os.path.relpath(os.path.join(root,f),'_site').replace(os.sep,'/')
                       urls.append(base if p=='index.html' else base+p)
           urls=sorted(set(urls))
